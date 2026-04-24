@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { AlertCircle, CheckCircle2, Copy, Network, Play, ShieldCheck, Split, Trees } from "lucide-react";
+import { AlertCircle, CheckCircle2, Copy, ExternalLink, Network, Play, ShieldCheck, Split, Trees } from "lucide-react";
 import { useMemo, useState } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -129,11 +129,55 @@ function Index() {
           )}
 
           <Summary response={response} />
+          <DeploymentGuide />
           <HierarchyList hierarchies={response?.hierarchies ?? []} />
           <JsonPanel response={response} />
         </div>
       </section>
     </main>
+  );
+}
+
+function DeploymentGuide() {
+  const vercelBase = "https://your-project.vercel.app";
+  const submissionRows = [
+    ["Hosted frontend URL", vercelBase, "Open this in the browser to use the tester UI."],
+    ["Hosted API base URL", vercelBase, "The evaluator will call this base URL with /bfhl."],
+    ["POST endpoint", `${vercelBase}/bfhl`, "Use this for curl, Postman, and hidden API tests."],
+    ["Public GitHub repo", "https://github.com/your-username/your-repo", "Submit the repository that contains this code."],
+  ];
+
+  return (
+    <section className="rounded-xl border bg-card p-5 shadow-premium">
+      <div className="mb-4 flex items-start justify-between gap-4">
+        <div>
+          <h2 className="font-display text-2xl font-semibold">Vercel submission guide</h2>
+          <p className="mt-1 text-sm text-muted-foreground">
+            After deployment, Vercel gives one app domain. Your frontend and API both live on that same domain.
+          </p>
+        </div>
+        <ExternalLink className="size-6 shrink-0 text-primary" />
+      </div>
+
+      <div className="grid gap-3">
+        {submissionRows.map(([label, value, detail]) => (
+          <div key={label} className="rounded-lg border bg-surface p-4">
+            <p className="text-sm font-semibold text-muted-foreground">{label}</p>
+            <code className="mt-2 block break-all rounded-md bg-background px-3 py-2 font-mono text-sm text-primary">
+              {value}
+            </code>
+            <p className="mt-2 text-sm text-muted-foreground">{detail}</p>
+          </div>
+        ))}
+      </div>
+
+      <div className="mt-4 rounded-lg border border-primary/20 bg-secondary p-4 text-sm text-secondary-foreground">
+        Replace <strong>your-project</strong> with your real Vercel project name. Example: if your frontend is
+        <code className="mx-1 rounded bg-background px-1.5 py-0.5 text-primary">https://astha-bfhl.vercel.app</code>,
+        then your API endpoint is
+        <code className="mx-1 rounded bg-background px-1.5 py-0.5 text-primary">https://astha-bfhl.vercel.app/bfhl</code>.
+      </div>
+    </section>
   );
 }
 

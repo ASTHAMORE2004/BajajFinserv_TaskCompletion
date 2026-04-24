@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { AlertCircle, CheckCircle2, Copy, Network, Play, Split, Trees } from "lucide-react";
+import { AlertCircle, CheckCircle2, Copy, Network, Play, ShieldCheck, Split, Trees } from "lucide-react";
 import { useMemo, useState } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -62,16 +62,22 @@ function Index() {
       <section className="relative border-b bg-hero-gradient text-panel-foreground">
         <div className="absolute inset-0 grid-paper opacity-25" />
         <div className="absolute right-[8%] top-16 hidden h-36 w-36 rounded-full border border-accent/40 bg-accent/20 node-drift lg:block" />
-        <div className="relative mx-auto grid max-w-7xl gap-10 px-5 py-10 md:px-8 lg:grid-cols-[1fr_0.9fr] lg:py-14">
+        <div className="relative mx-auto flex max-w-7xl items-center justify-between px-5 pt-5 text-sm text-panel-foreground/70 md:px-8">
+          <span className="font-display font-semibold tracking-wide">BFHL / SRM Round 1</span>
+          <span className="hidden items-center gap-2 rounded-full border border-panel-foreground/15 bg-panel-foreground/10 px-3 py-1 sm:flex">
+            <ShieldCheck className="size-4 text-accent" /> Hosted API + frontend
+          </span>
+        </div>
+        <div className="relative mx-auto grid max-w-7xl gap-10 px-5 py-8 md:px-8 lg:grid-cols-[1fr_0.92fr] lg:pb-14 lg:pt-10">
           <div className="flex min-h-[420px] flex-col justify-center">
             <div className="mb-5 inline-flex w-fit items-center gap-2 rounded-full border border-panel-foreground/20 bg-panel-foreground/10 px-3 py-1 text-sm text-panel-foreground/85">
               <Network className="size-4" /> POST /bfhl
             </div>
             <h1 className="font-display text-5xl font-bold leading-tight md:text-7xl">
-              SRM hierarchy API tester
+              Submission workbench for hierarchy parsing
             </h1>
             <p className="mt-5 max-w-2xl text-lg leading-8 text-panel-foreground/78">
-              Paste node edges, submit the challenge payload, and inspect trees, cycles, invalid entries, duplicates, and summary results.
+              A focused console for validating edge lists, calling the hosted endpoint, and reviewing trees, cycles, duplicates, invalid entries, and summary output.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button variant="hero" size="lg" onClick={submitEdges} disabled={isLoading}>

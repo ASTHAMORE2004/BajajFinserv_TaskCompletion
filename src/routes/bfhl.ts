@@ -2,6 +2,12 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { processBfhlData } from "@/lib/bfhl";
 
+const corsHeaders = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+  "Access-Control-Allow-Headers": "Content-Type",
+};
+
 export const Route = createFileRoute("/bfhl")({
   server: {
     handlers: {
@@ -22,9 +28,3 @@ export const Route = createFileRoute("/bfhl")({
     },
   },
 });
-
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
-  "Access-Control-Allow-Headers": "Content-Type",
-};

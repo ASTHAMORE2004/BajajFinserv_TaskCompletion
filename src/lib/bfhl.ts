@@ -20,9 +20,9 @@ export type BfhlResponse = {
 };
 
 const IDENTITY = {
-  user_id: "fullname_ddmmyyyy",
-  email_id: "your.college@email.edu",
-  college_roll_number: "YOUR_ROLL_NUMBER",
+  user_id: "AsthaMore_14082004",
+  email_id: "am2169@srmist.edu.in",
+  college_roll_number: "RA2311032010075",
 };
 
 type Edge = { parent: string; child: string; label: string; order: number };

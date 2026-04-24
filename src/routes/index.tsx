@@ -102,18 +102,18 @@ function Index() {
       </section>
 
       <section className="mx-auto grid max-w-7xl gap-6 px-5 py-8 md:px-8 lg:grid-cols-[0.82fr_1.18fr]">
-        <div className="rounded-2xl border bg-card p-5 shadow-premium">
+        <div className="rounded-xl border bg-card p-5 shadow-premium">
           <div className="mb-4 flex items-center justify-between">
             <div>
               <h2 className="font-display text-2xl font-semibold">Node input</h2>
-              <p className="text-sm text-muted-foreground">One edge per line or comma-separated.</p>
+              <p className="text-sm text-muted-foreground">Enter one edge per line or separate values with commas.</p>
             </div>
             <Split className="size-6 text-primary" />
           </div>
           <textarea
             value={input}
             onChange={(event) => setInput(event.target.value)}
-            className="min-h-[360px] w-full resize-y rounded-xl border bg-surface p-4 font-mono text-sm leading-7 outline-none transition focus:border-ring focus:ring-4 focus:ring-ring/15"
+            className="min-h-[360px] w-full resize-y rounded-lg border bg-surface p-4 font-mono text-sm leading-7 outline-none transition focus:border-ring focus:ring-4 focus:ring-ring/15"
             aria-label="Node edge list"
           />
           <Button className="mt-4 w-full" variant="hero" size="lg" onClick={submitEdges} disabled={isLoading}>
@@ -123,7 +123,7 @@ function Index() {
 
         <div className="space-y-6">
           {error && (
-            <div className="flex items-center gap-3 rounded-xl border border-destructive/25 bg-destructive/10 p-4 text-destructive">
+            <div className="flex items-center gap-3 rounded-lg border border-destructive/25 bg-destructive/10 p-4 text-destructive">
               <AlertCircle className="size-5" /> {error}
             </div>
           )}
@@ -160,7 +160,7 @@ function Summary({ response }: { response: BfhlResponse | null }) {
 function HierarchyList({ hierarchies }: { hierarchies: Hierarchy[] }) {
   if (!hierarchies.length) {
     return (
-      <div className="rounded-2xl border border-dashed bg-surface p-10 text-center">
+        <div className="rounded-xl border border-dashed bg-surface p-10 text-center">
         <Trees className="mx-auto mb-3 size-10 text-primary" />
         <h2 className="font-display text-2xl font-semibold">Response appears here</h2>
         <p className="mt-2 text-muted-foreground">Run a request to render hierarchy cards.</p>
@@ -171,15 +171,15 @@ function HierarchyList({ hierarchies }: { hierarchies: Hierarchy[] }) {
   return (
     <div className="grid gap-4 md:grid-cols-2">
       {hierarchies.map((hierarchy) => (
-        <article key={hierarchy.root} className="rounded-2xl border bg-card p-5 shadow-premium">
+        <article key={hierarchy.root} className="rounded-xl border bg-card p-5 shadow-premium">
           <div className="mb-3 flex items-center justify-between">
             <h3 className="font-display text-xl font-semibold">Root {hierarchy.root}</h3>
-            <span className="rounded-full bg-secondary px-3 py-1 text-sm text-secondary-foreground">
+            <span className="rounded-md bg-secondary px-3 py-1 text-sm text-secondary-foreground">
               {hierarchy.has_cycle ? "Cycle" : `Depth ${hierarchy.depth}`}
             </span>
           </div>
           {hierarchy.has_cycle ? (
-            <div className="flex items-center gap-2 rounded-xl bg-destructive/10 p-3 text-sm text-destructive">
+            <div className="flex items-center gap-2 rounded-lg bg-destructive/10 p-3 text-sm text-destructive">
               <AlertCircle className="size-4" /> Cycle detected; tree omitted.
             </div>
           ) : (
@@ -196,7 +196,7 @@ function TreeNode({ tree }: { tree: Record<string, unknown> }) {
     <ul className="space-y-2 border-l border-primary/25 pl-4">
       {Object.entries(tree).map(([node, children]) => (
         <li key={node}>
-          <span className="inline-flex items-center gap-2 rounded-full bg-surface-strong px-3 py-1 text-sm font-semibold text-secondary-foreground">
+          <span className="inline-flex items-center gap-2 rounded-md bg-surface-strong px-3 py-1 text-sm font-semibold text-secondary-foreground">
             <CheckCircle2 className="size-4 text-success" /> {node}
           </span>
           {Boolean(children && Object.keys(children as Record<string, unknown>).length > 0) && (
@@ -212,7 +212,7 @@ function TreeNode({ tree }: { tree: Record<string, unknown> }) {
 
 function JsonPanel({ response }: { response: BfhlResponse | null }) {
   return (
-    <div className="rounded-2xl border bg-panel p-5 text-panel-foreground shadow-panel">
+    <div className="rounded-xl border bg-panel p-5 text-panel-foreground shadow-panel">
       <div className="mb-3 flex items-center justify-between">
         <h2 className="font-display text-xl font-semibold">Raw JSON response</h2>
         <Button

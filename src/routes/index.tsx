@@ -132,7 +132,7 @@ function Index() {
 }
 
 function Summary({ response }: { response: BfhlResponse | null }) {
-  const items = [
+  const items: Array<[string, string | number]> = [
     ["Trees", response?.summary.total_trees ?? 0],
     ["Cycles", response?.summary.total_cycles ?? 0],
     ["Largest root", response?.summary.largest_tree_root || "—"],

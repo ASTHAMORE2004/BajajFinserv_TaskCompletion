@@ -89,12 +89,12 @@ function Index() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-panel-foreground/15 bg-panel-foreground/10 p-4 shadow-panel backdrop-blur">
+          <div className="rounded-xl border border-panel-foreground/15 bg-panel-foreground/10 p-4 shadow-panel backdrop-blur">
             <div className="mb-3 flex items-center justify-between text-sm text-panel-foreground/70">
               <span>Request body</span>
               <span>{parsedEdges.length} entries</span>
             </div>
-            <pre className="min-h-[360px] overflow-auto rounded-xl bg-code-gradient p-5 text-sm leading-7 text-panel-foreground shadow-panel">
+            <pre className="min-h-[360px] overflow-auto rounded-lg bg-code-gradient p-5 text-sm leading-7 text-panel-foreground shadow-panel">
 {JSON.stringify({ data: parsedEdges }, null, 2)}
             </pre>
           </div>
@@ -102,7 +102,7 @@ function Index() {
       </section>
 
       <section className="mx-auto grid max-w-7xl gap-6 px-5 py-8 md:px-8 lg:grid-cols-[0.82fr_1.18fr]">
-        <div className="rounded-xl border bg-card p-5 shadow-premium">
+        <div className="rounded-lg border bg-card p-5 shadow-premium transition hover:-translate-y-1">
           <div className="mb-4 flex items-center justify-between">
             <div>
               <h2 className="font-display text-2xl font-semibold">Node input</h2>
@@ -224,7 +224,7 @@ function JsonPanel({ response }: { response: BfhlResponse | null }) {
           <Copy className="size-4" /> Copy
         </Button>
       </div>
-      <pre className="max-h-[420px] overflow-auto rounded-xl bg-code-gradient p-4 text-sm leading-6">
+      <pre className="max-h-[420px] overflow-auto rounded-lg bg-code-gradient p-4 text-sm leading-6">
 {response ? JSON.stringify(response, null, 2) : "// Awaiting API response"}
       </pre>
     </div>

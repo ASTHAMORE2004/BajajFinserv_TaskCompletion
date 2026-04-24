@@ -193,7 +193,7 @@ function TreeNode({ tree }: { tree: Record<string, unknown> }) {
           <span className="inline-flex items-center gap-2 rounded-full bg-surface-strong px-3 py-1 text-sm font-semibold text-secondary-foreground">
             <CheckCircle2 className="size-4 text-success" /> {node}
           </span>
-          {children && Object.keys(children as Record<string, unknown>).length > 0 && (
+          {Boolean(children && Object.keys(children as Record<string, unknown>).length > 0) && (
             <div className="mt-2">
               <TreeNode tree={children as Record<string, unknown>} />
             </div>

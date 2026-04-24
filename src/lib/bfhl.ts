@@ -1,5 +1,5 @@
 export type Hierarchy = {
-  root: string;
+  root: string; //added bhfl api endpoint
   tree: Record<string, unknown>;
   depth?: number;
   has_cycle?: true;

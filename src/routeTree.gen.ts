@@ -10,42 +10,32 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as BfhlRouteImport } from './routes/bfhl'
-import { Route as IndexRouteImport } from './routes/index'
 
 const BfhlRoute = BfhlRouteImport.update({
   id: '/bfhl',
   path: '/bfhl',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
   '/bfhl': typeof BfhlRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
   '/bfhl': typeof BfhlRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
   '/bfhl': typeof BfhlRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/bfhl'
+  fullPaths: '/bfhl'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/bfhl'
-  id: '__root__' | '/' | '/bfhl'
+  to: '/bfhl'
+  id: '__root__' | '/bfhl'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
   BfhlRoute: typeof BfhlRoute
 }
 
@@ -58,18 +48,10 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BfhlRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
   BfhlRoute: BfhlRoute,
 }
 export const routeTree = rootRouteImport
